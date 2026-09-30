@@ -32,10 +32,26 @@
   .eng-link:hover { border-color: var(--accent); color: var(--accent); }
   .eng-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; }
 
-  .skills-strip { display: flex; justify-content: center; gap: 2.75rem; flex-wrap: wrap; }
-  .skill-group { max-width: 220px; text-align: left; }
-  .skill-label { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-  .skill-list { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.01em; line-height: 1.8; }
+  /* ---- skills section ---- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1.9rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.25s;
+  }
+  .skill-card:hover { background: var(--surface); }
+
+  .skill-card-title { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
   .projects {
     display: grid;
@@ -99,25 +115,84 @@
         LinkedIn
       </a>
     </div>
-    <div class="skills-strip">
-      <div class="skill-group">
-        <p class="skill-label">Hardware</p>
-        <p class="skill-list">FPGA, Microcontrollers, Digital Logic, FSM, SPI, UART, TCP/IP, DPI, SCPI, Soldering, KiCad, LTspice</p>
-      </div>
-      <div class="skill-group">
-        <p class="skill-label">Software</p>
-        <p class="skill-list">React/Next.js, Node.js, RESTful APIs, MySQL, AWS, Docker, Git/GitHub, Jupyter, Google Cloud</p>
-      </div>
-      <div class="skill-group">
-        <p class="skill-label">Languages</p>
-        <p class="skill-list">Python, Java, C, C++, TypeScript/JavaScript, MATLAB, HTML/CSS, Verilog/SystemVerilog</p>
-      </div>
-      <div class="skill-group">
-        <p class="skill-label">Verification &amp; ML</p>
-        <p class="skill-list">QuestaSim, FPGA Testbenches, Waveform Analysis, TinyML, Neural Networks</p>
-      </div>
-    </div>
   </div>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills" class="proj-section-wrap">
+    <div class="proj-section-label"><span>Skills</span></div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <p class="skill-card-title">Programming</p>
+        <div class="skill-tags">
+          <span class="tag">C</span>
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Verilog/SystemVerilog</span>
+          <span class="tag">TypeScript/JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <p class="skill-card-title">Hardware &amp; Embedded</p>
+        <div class="skill-tags">
+          <span class="tag">FPGA</span>
+          <span class="tag">Microcontrollers</span>
+          <span class="tag">Analog Circuits</span>
+          <span class="tag">Digital Logic</span>
+          <span class="tag">FSMs</span>
+          <span class="tag">SPI</span>
+          <span class="tag">UART</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">SCPI</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <p class="skill-card-title">Design &amp; Verification</p>
+        <div class="skill-tags">
+          <span class="tag">QSPICE</span>
+          <span class="tag">LTspice</span>
+          <span class="tag">KiCad</span>
+          <span class="tag">QuestaSim</span>
+          <span class="tag">DPI-C</span>
+          <span class="tag">Testbenches</span>
+          <span class="tag">Waveform Analysis</span>
+          <span class="tag">Oscilloscopes</span>
+          <span class="tag">Soldering</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <p class="skill-card-title">ML &amp; Signal Processing</p>
+        <div class="skill-tags">
+          <span class="tag">Signal Processing</span>
+          <span class="tag">Image/Video Compression</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Neural Networks</span>
+          <span class="tag">TinyML</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <p class="skill-card-title">Software &amp; Systems</p>
+        <div class="skill-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">Git/GitHub</span>
+          <span class="tag">Docker</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">AWS/GCP</span>
+          <span class="tag">React/Next.js</span>
+          <span class="tag">Node.js</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
   <!-- ===== Embedded Systems ===== -->
   <section id="embedded" class="proj-section-wrap">
