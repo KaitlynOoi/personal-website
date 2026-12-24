@@ -257,7 +257,7 @@ h1{margin:0;color:var(--cobalt);transition:color .3s}
 @media(min-width:761px){.stage{max-height:min(900px,72vw)}}
 #girl,.nm,.bgd{width:calc(var(--u)*840)}.nm .ph{display:none}
 .l{transform-box:fill-box;transform-origin:50% 100%;animation:drop .8s calc(var(--i)*65ms) cubic-bezier(.3,0,.4,1) both}
-.nm g g:hover .l{animation:boing .7s}
+.nm g g:hover .l{animation:drop .8s calc(var(--i)*65ms) cubic-bezier(.3,0,.4,1) both,boing .7s}
 @keyframes drop{0%{transform:translateY(-420px)}45%{transform:none}52%{transform:scale(1.12,.8)}68%{transform:translateY(-34px) scale(.96,1.06)}84%{transform:scale(1.05,.94)}100%{transform:none}}
 @keyframes boing{0%,100%{transform:none}18%{transform:scale(1.14,.78)}45%{transform:translateY(-30px) scale(.94,1.1)}72%{transform:scale(1.06,.92)}}
 @media(max-width:760px){.stage{aspect-ratio:400/500}#girl,.nm,.bgd{width:104vw}.cor{display:none}.nm .wide{display:none}.nm .ph{display:inline}}
