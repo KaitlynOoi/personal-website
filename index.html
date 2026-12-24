@@ -253,7 +253,7 @@ body,#top{background-image:none}
 .f dl{margin:0}.f dt{font-weight:700;margin-bottom:7px}.f dd{margin:0 0 18px}
 @media(min-width:901px){.fly b{font-size:21px;padding:12px 17px}}
 /* name: letters on an arch behind the girl, drawn in her coordinates so it always clears her head */
-.stage{--u:min(clamp(540px,100svh - 60px,900px)/825,100vw/1320)}
+.stage{--u:min(clamp(540px,100svh - 60px,900px)/825,100vw/1400)}
 h1{margin:0;color:var(--cobalt);transition:color .3s}
 
 .nm{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);height:auto;overflow:visible;font-family:Shrikhand,Georgia,serif;fill:var(--pink);stroke:var(--cobalt);stroke-width:13;stroke-linejoin:round;paint-order:stroke fill}
@@ -274,7 +274,7 @@ h1{margin:0;color:var(--cobalt);transition:color .3s}
 .snd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:18px 36px;padding:26px;align-items:center}.snd h4{margin:0 0 6px;font-size:21px}.snd .tg{font-weight:600;margin-bottom:8px}.snd p{font-size:15.5px}.snd audio{display:block;width:100%;margin-top:12px}
 .wave{position:relative;height:110px;cursor:pointer}.wave svg{position:absolute;inset:0;width:100%;height:100%}.wave path{stroke:var(--pink);stroke-width:3.4;stroke-linecap:round;fill:none}#waveOn{clip-path:inset(0 100% 0 0)}#waveOn path{stroke:var(--cobalt)}
 @media(max-width:760px){.snd{grid-template-columns:minmax(0,1fr);padding:22px 18px}.wave{height:80px}}
-.vid{display:block;width:100%;aspect-ratio:4/3;background:#000;border:1px solid var(--ink);border-radius:8px}
+.vid{display:block;width:100%;aspect-ratio:4/3;background:#000;border:1px solid var(--ink);border-radius:8px}iframe.vid{aspect-ratio:16/9}
 .demo{display:block;position:relative;aspect-ratio:16/9;border:1px solid var(--ink);border-radius:8px;overflow:hidden}.demo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.demo:hover img{transform:scale(1.03)}
 .demo::after{content:"";position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;border:1px solid var(--ink);background:#fff9f7}.demo::before{content:"";position:absolute;z-index:1;right:32px;bottom:31px;border:solid transparent;border-width:11px 0 11px 17px;border-left-color:var(--ink)}
 .wide .hd svg{transform:none}.chip.wide details{margin-top:0}
@@ -316,12 +316,14 @@ const short={"Magic Wand": "A 3D-printed wand that turns gestures into actions."
 /* a project listed here gets a wide card with a cover that opens its demo video: [picture, link, picture description]. An .mp4 kept with the site plays on the page */
 const media={'Magic Wand':['assets/home/wand.jpg','https://drive.google.com/file/d/1afeVJZDHI26zMvju02Txkdp-g83PzyL8/view','A purple 3D-printed wand controlling a game of 2048 on a laptop'],
 'Medisense':['assets/home/medisense.jpg','assets/home/medisense.mp4','The Medisense patient board wired to its sensors']};
-const wide=([t,d,h,g,u,l])=>{const [m,v,a]=media[t];const own=v.endsWith('.mp4');return `<article class="card chip wide"><div>${own?`<video class="vid" controls playsinline preload="none" poster="${m}" src="${v}" aria-label="${t} demo. ${a}"></video>`:`<a class="demo" href="${v}" target="_blank" rel="noopener" aria-label="Watch the ${t} demo"><img src="${m}" alt="${a}"></a>`}<div class="row">${own?'':`<a class="go" href="${v}" target="_blank" rel="noopener">Watch demo</a>`}<a class="go" href="${u}">${l||'GitHub'}</a></div></div><div><div class="hd"><svg viewBox="0 0 68 68" aria-hidden="true">${ic[t]}</svg><h3>${t}</h3></div><p>${short[t]||d}</p><p class="tg">${g}</p><details open><summary>Details</summary><p>${d.replace(short[t],'').trim()}</p><ul>${h.map(x=>`<li>${x.replace('&','&amp;')}</li>`).join('')}</ul></details></div></article>`};
+const wide=([t,d,h,g,u,l])=>{const [m,v,a]=media[t];const own=v.endsWith('.mp4');return `<article class="card chip wide"><div>${own?`<video class="vid" controls playsinline preload="none" poster="${m}" src="${v}" aria-label="${t} demo. ${a}"></video>`:`<a class="demo" href="${v}" target="_blank" rel="noopener" aria-label="Watch the ${t} demo"><img src="${m}" alt="${a}"></a>`}<div class="row">${own?'':`<a class="go watch" href="${v}" target="_blank" rel="noopener">Watch demo</a>`}<a class="go" href="${u}">${l||'GitHub'}</a></div></div><div><div class="hd"><svg viewBox="0 0 68 68" aria-hidden="true">${ic[t]}</svg><h3>${t}</h3></div><p>${short[t]||d}</p><p class="tg">${g}</p><details open><summary>Details</summary><p>${d.replace(short[t],'').trim()}</p><ul>${h.map(x=>`<li>${x.replace('&','&amp;')}</li>`).join('')}</ul></details></div></article>`};
 /* cards without media fill the rows in twos and threes */
 const chips=a=>{const n=a.filter(c=>!media[c[0]]).length;return a.filter(c=>media[c[0]]).map(wide).join('')+a.filter(c=>!media[c[0]]).map(chip(n%2)).join('')};
 const chip=c=>([t,d,h,g,u,l],i)=>`<article class="card chip ${c&&i<3?'t':''}"><div class="hd"><svg viewBox="0 0 68 68" aria-hidden="true">${ic[t]}</svg><h3>${t}</h3></div><p>${short[t]||d}</p><p class="tg">${g}</p><details><summary>Details</summary><p>${d}</p><ul>${h.map(x=>`<li>${x.replace('&','&amp;')}</li>`).join('')}</ul></details><a class="go" href="${u}">${l||'GitHub'}</a></article>`;
 $('emb').innerHTML=chips(emb);$('swe').innerHTML=chips(swe);
 
+/* a Drive demo opens in the card itself; where frames are blocked the link still works */
+$('emb').addEventListener('click',e=>{const c=e.target.closest('.demo,.watch'),m=c&&/drive\.google\.com\/file\/d\/([\w-]+)/.exec(c.href);if(!m||e.metaKey||e.ctrlKey||/claude/.test(location.hostname))return;e.preventDefault();const box=c.closest('.wide'),d=box.querySelector('.demo');if(!d)return;const f=document.createElement('iframe');f.className='vid';f.src='https://drive.google.com/file/d/'+m[1]+'/preview';f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.title=box.querySelector('h3').textContent+' demo video';d.replaceWith(f);box.querySelector('.watch').remove();f.focus()});
 /* waveform fills as the sound plays; click it to jump */
 {const a=$('snd'),L=296;a.ontimeupdate=()=>{$('waveOn').style.clipPath=`inset(0 ${100-100*a.currentTime/(a.duration||L)}% 0 0)`};$('wave').onclick=e=>{const b=$('wave').getBoundingClientRect(),t=(e.clientX-b.left)/b.width,go=()=>{a.currentTime=t*a.duration;a.play()};if(a.readyState)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}}
 const S=s=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
