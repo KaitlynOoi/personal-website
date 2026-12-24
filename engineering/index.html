@@ -249,6 +249,60 @@
         </div>
       </article>
 
+      <article class="project-card">
+        <span class="card-number">003</span>
+        <h2 class="card-title">Magic Wand</h2>
+        <p class="card-desc">A 3D-printed wand that turns gestures into actions. An ESP32-S3 captures each motion and sends it over MQTT to a laptop, where a Random Forest recognizes it, then changes slides or music or toggles a second ESP32 lamp. Built with Celine Tsai for EE 250.</p>
+        <ul class="card-highlights">
+          <li>ESP-IDF / FreeRTOS firmware sampling an MPU6050 at 100 Hz</li>
+          <li>80 time and FFT features per gesture, trained on 480 recorded samples</li>
+          <li>96% cross-validated accuracy across 6 gesture classes</li>
+          <li>Live web dashboard over MQTT WebSockets</li>
+        </ul>
+        <div class="card-tags">
+          <span class="tag">C</span>
+          <span class="tag">ESP32-S3</span>
+          <span class="tag">FreeRTOS</span>
+          <span class="tag">MQTT</span>
+          <span class="tag">Python</span>
+          <span class="tag">scikit-learn</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-type">Embedded &middot; ML</span>
+          <a class="card-link" href="https://github.com/KaitlynOoi/gesture-wand" target="_blank" rel="noopener">
+            View on GitHub
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-number">004</span>
+        <h2 class="card-title">Eat Me First</h2>
+        <p class="card-desc">A fridge, freezer, or pantry sensor pod paired with a phone web app. It tracks your food, warns you before it goes off, and suggests recipes that use whatever expires soonest.</p>
+        <ul class="card-highlights">
+          <li>ESP32-S3 pod with temperature sensing, LCD, and status LED</li>
+          <li>Spoilage forecast that adjusts to real storage temperature</li>
+          <li>Barcode scanning and on-phone produce recognition</li>
+          <li>Phone alerts and recipes ranked by what expires first</li>
+        </ul>
+        <div class="card-tags">
+          <span class="tag">C++</span>
+          <span class="tag">ESP32-S3</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">TensorFlow.js</span>
+          <span class="tag">Firebase</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-type">IoT &middot; Full-Stack</span>
+          <a class="card-link" href="https://github.com/KaitlynOoi/eat-me-first" target="_blank" rel="noopener">
+            View on GitHub
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
     </div>
   </section>
 
