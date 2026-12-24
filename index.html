@@ -1,122 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaitlyn Ooi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Kaitlyn Ooi: circuits, embedded systems and software projects, short films, screenplays and essays.">
 <style>
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  main.landing {
-    flex: 1;
-    display: flex; align-items: center;
-    position: relative; z-index: 1;
-    padding: 1.75rem 0;
-  }
-
-  .landing-grid {
-    width: 100%;
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 0 3rem;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 1cm;
-  }
-
-  /* ---- photos ----
-     Cutouts are irregular shapes with mismatched native aspect ratios, so
-     instead of forcing both into identical boxes, size each to the same
-     share of the column width and bottom-align them -- reads like
-     they're standing together rather than floating at random sizes. */
-  .photos {
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .photo-frame {
-    width: 294px;
-  }
-
-  .photo-frame img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* ---- intro copy ---- */
-  .intro-label { font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-
-  .intro h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3rem, 6vw, 5rem);
-    font-weight: 500;
-    line-height: 1.05;
-    margin-bottom: 1.6rem;
-  }
-
-  .intro h1 em { font-style: normal; color: var(--text); font-weight: 500; }
-
-  .intro-bio {
-    font-size: 1.05rem;
-    color: var(--muted);
-    max-width: 560px;
-    line-height: 1.85;
-    letter-spacing: 0.01em;
-  }
-
-  @media (max-width: 860px) {
-    .landing-grid { flex-direction: column; align-items: center; gap: 1.5rem; padding: 0 1.5rem; text-align: center; }
-    .photos { justify-content: center; }
-    .photo-frame { width: 220px; }
-    .intro-bio { margin-left: auto; margin-right: auto; }
-  }
+@font-face{font-family:Shrikhand;src:url(assets/home/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(assets/home/gochi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(assets/home/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* paper, ink, film pink, engineering cobalt, post-it butter, tomato for small marks */
+:root{color-scheme:light;--paper:#fcf1ef;--line:#f5e0e0;--ink:#14231c;--pink:#f2b8c6;--cobalt:#1d4637;--butter:#dce8dd;--red:#b4475f;--gut:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;position:relative}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1;margin:0}
+h2{font-size:clamp(44px,7vw,84px)}
+h3{font-size:20px;line-height:1.2;margin:0}
+p{margin:0}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+.hand{font-family:"Gochi Hand","Comic Sans MS",cursive;line-height:1.15}
+.grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px}
+.band{padding:clamp(56px,8vw,110px) var(--gut)}
+.in{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+/* everything clickable is a butter button; every card has the same ink edge and hard shadow */
+.go{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;padding:0 16px;background:var(--butter);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
+.go::after{content:"";width:8px;height:8px;margin-left:10px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.go:hover,a:hover>.go,a:hover .go{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);background:#fff9f7}.go:active,a:active .go{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.card{background:#fff9f7;color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 #14231c}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="grid">
 
-<nav class="site-nav">
-  <a class="nav-name" href="index.html">Kaitlyn Ooi</a>
-  <ul class="nav-links">
-    <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="film/index.html">Film</a></li>
-    <li><a href="engineering/index.html">Engineering</a></li>
-    <li><a href="blog/index.html">Blog</a></li>
-  </ul>
-</nav>
+<style>
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:60px;padding:0 var(--gut);background:var(--paper);border-bottom:2px solid var(--ink)}
+nav a{text-decoration:none;font-weight:600;font-size:15px;line-height:34px;padding:0 13px;border:2px solid var(--ink);border-radius:8px;background:#fff9f7;transition:background .12s}nav a:hover{background:var(--butter)}nav .n1{background:var(--cobalt);color:#fff}nav .n1:hover{color:var(--ink)}nav .n2{background:var(--pink)}
+nav .me{font:22px/44px Shrikhand,serif;margin-right:auto;white-space:nowrap;border:0;padding:0;background:none!important}
+@media(max-width:620px){nav{gap:5px;padding:0 10px}nav .me{font-size:16px}nav a{font-size:13px;padding:0 7px}nav .opt{display:none}}
+</style>
+<nav aria-label="Main"><a class="me" href="#top">Kaitlyn Ooi</a><a href="#skills">Skills</a><a class="n1" href="#engineering">Engineering</a><a class="n2" href="#film">Film</a><a href="#writing">Writing</a><a class="opt" href="#about">About</a></nav>
 
-<main class="landing">
-  <div class="landing-grid">
+<style>
+.stage{position:relative;height:calc(100svh - 60px);min-height:540px;max-height:900px;overflow:hidden;isolation:isolate}
+.wash{position:absolute;inset:0 50% 0 0;background:var(--pink);opacity:0;transition:opacity .3s;z-index:-1}
+.wash.r{inset:0 0 0 50%;background:var(--cobalt)}
+.stage[data-on=film] .wash.l,.stage[data-on=eng] .wash.r{opacity:1}
+h1 span{position:absolute;color:var(--pink);white-space:nowrap;transition:color .3s}
+h1 .k{left:50%;top:1%;transform:translateX(-50%) rotate(-3deg);font-size:min(22.5vw,45svh,360px)}
+h1 .o{right:max(4vw,calc(50% - 600px));bottom:1%;font-size:min(17vw,29svh,250px);transform:rotate(-3deg)}
+.stage[data-on=film] h1 span{color:#fff}.stage[data-on=eng] h1 span{color:var(--butter)}
+#girl{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:min(100vw,122svh,1020px);height:auto;overflow:visible;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 6px 5px #1c1a2033)}
+#head{transform-origin:600px 420px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.stage[data-on=film] #head{transform:rotate(-7deg)}.stage[data-on=eng] #head{transform:rotate(7deg)}
+.note{position:absolute;left:max(4vw,calc(50% - 600px));bottom:5%;font-size:clamp(20px,2.3vw,31px);max-width:9.5em;transform:rotate(-4deg)}
+@media(max-width:760px){.stage{height:auto;min-height:0;aspect-ratio:400/560;max-height:none}h1 .k{font-size:23.5vw;top:4%}h1 .o{font-size:20vw;top:20%;right:5vw;bottom:auto}.note{top:25%;bottom:auto;left:5vw;font-size:19px;max-width:8.5em}#girl{width:104vw}}
+</style>
+<header class="stage" id="top">
+  <div class="wash l"></div><div class="wash r"></div>
+  <h1 aria-label="Kaitlyn Ooi"><span class="k" aria-hidden="true">Kaitlyn</span><span class="o" aria-hidden="true">Ooi</span></h1>
+  <svg id="girl" viewBox="180 170 840 590" role="img" aria-label="Illustration of a girl holding out both palms">
+    <defs>
+      <clipPath id="L"><path d="M0 0H600V900H0z"/></clipPath><clipPath id="R"><path d="M600 0h700V900H600z"/></clipPath>
+      <g id="arm">
+        <path d="M352 540 C330 528 306 520 276 512" fill="none" stroke="#f3c6aa" stroke-width="46" stroke-linecap="round"/>
+        <g fill="none" stroke="#f3c6aa" stroke-width="18" stroke-linecap="round"><path d="M280 500Q244 494 214 474"/><path d="M276 510Q236 506 203 490"/><path d="M276 521Q238 520 208 507"/><path d="M284 530Q250 533 222 523"/><path d="M322 516Q316 492 296 474" stroke-width="20"/></g>
+        <path d="M262 503Q240 498 226 490M262 515Q238 512 222 505M268 526Q248 526 234 521" fill="none" stroke="#d99c7e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M505 520 C476 590 452 648 424 652 C398 652 376 590 352 545" fill="none" stroke="currentColor" stroke-width="84" stroke-linejoin="round" stroke-linecap="butt"/>
+        <path d="M330 566L389 530" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+        <path d="M462 640Q440 676 408 672" fill="none" stroke="#0003" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <!-- hair behind -->
+    <path d="M600 186C508 184 478 262 482 340C484 400 470 440 482 462C520 486 680 486 718 462C730 440 716 400 718 340C722 262 692 184 600 186Z" fill="#14231c"/>
+    <g style="color:#f2b8c6"><use href="#arm"/></g>
+    <g style="color:#1d4637" transform="translate(1200 0) scale(-1 1)"><use href="#arm"/></g>
+    <!-- body, half pink half cobalt -->
+    <path id="b" d="M600 452C540 456 494 474 474 512C462 560 484 640 478 770H722C716 640 738 560 726 512C706 474 660 456 600 452Z" fill="#f2b8c6" clip-path="url(#L)"/>
+    <path d="M600 452C540 456 494 474 474 512C462 560 484 640 478 770H722C716 640 738 560 726 512C706 474 660 456 600 452Z" fill="#1d4637" clip-path="url(#R)"/>
+    <path d="M600 500V770" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>
+    <path d="M548 462Q600 520 652 462L640 446H560Z" fill="#fff"/>
+    <path d="M566 400H634V452Q600 492 566 452Z" fill="#e6af90"/>
+    <g id="head">
+      <path d="M516 318C516 398 552 438 600 438C648 438 684 398 684 318C684 254 648 226 600 226C552 226 516 254 516 318Z" fill="#f3c6aa"/>
+      <path d="M544 338Q559 352 574 338M626 338Q641 352 656 338" fill="none" stroke="#14231c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M586 394Q600 401 614 394" fill="none" stroke="#b4475f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M598 356Q592 368 602 370" fill="none" stroke="#d99c7e" stroke-width="4" stroke-linecap="round"/>
+      
+      <path d="M506 350C496 250 540 204 600 204C660 204 704 250 694 350C686 334 684 312 680 300C640 312 560 312 520 300C516 312 514 334 506 350Z" fill="#14231c"/>
+      <path d="M536 262Q556 230 594 224" fill="none" stroke="#45584e" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <circle id="pl" cx="262" cy="478" r="1" fill="none"/><circle id="pr" cx="938" cy="478" r="1" fill="none"/>
+  </svg>
+</header>
 
-    <div class="photos">
-      <div class="photo-frame">
-        <img src="assets/photos/photo-2.png" alt="Kaitlyn on set holding a clapperboard">
-      </div>
-    </div>
+<style>
+.fly{position:absolute;left:0;top:0;z-index:12;width:170px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transform-origin:50% 100%;will-change:transform}
+.fly svg{display:block;width:100%;height:auto;overflow:visible}
+.fly b{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) rotate(-3deg);background:var(--butter);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:400 27px/1 "Gochi Hand",cursive;padding:9px 15px 10px;border-radius:8px;white-space:nowrap;transition:opacity .2s,background .12s}
+.fly:hover b,.fly:focus-visible b{background:#fff9f7}
+.fly>svg{animation:hop 3.2s 1s ease-in-out infinite;transform-origin:50% 100%}#fEng>svg{animation-delay:2.6s}.fly.down>svg,.fly:hover>svg{animation:none}
+@keyframes hop{0%,30%,100%{transform:none}6%{transform:translateY(-13px) rotate(-4deg)}12%{transform:none}18%{transform:translateY(-7px) rotate(3deg)}24%{transform:none}}
+.tip{position:absolute;top:34px;right:calc(100% + 2px);width:112px;font:400 27px/1 "Gochi Hand",cursive;transition:opacity .2s}#fEng .tip{right:auto;left:calc(100% + 2px)}.tip svg{width:78px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;margin:6px 0 0 26px}#fEng .tip svg{transform:scaleX(-1);margin-left:4px}.stage[data-on=eng]~#fEng .tip{color:#fff}.stage[data-on=eng]~#fEng .tip svg{stroke:#fff}
+.fly.down .tip{opacity:0}@media(max-width:1180px){.tip{display:none}}
+.fly.down b{opacity:0}
+@media(max-width:620px){.fly b{font-size:34px;border-width:3px}#fEng b{left:auto;right:4px;font-size:26px;padding:9px 11px 10px;transform:rotate(-3deg)}#fFilm b{left:0;transform:rotate(-3deg)}}
+.clap{transform-origin:14px 48px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fly:hover .clap,.fly:focus-visible .clap{transform:rotate(-24deg)}.fly:active .clap{transform:none}
+.led{fill:#f2b8c6}.fly:hover .led,.fly:focus-visible .led{animation:blink .5s steps(2,jump-none) infinite}
+@keyframes blink{to{fill:var(--butter)}}
+#wipe{position:fixed;inset:0;z-index:40;pointer-events:none;visibility:hidden}
+</style>
+<button class="fly" id="fFilm" data-to="film"><b>Film</b><span class="tip"><svg viewBox="0 0 78 40"><path d="M6 6C10 30 38 38 70 24M58 14L71 24L60 36"/></svg></span>
+  <svg viewBox="0 0 170 140" aria-hidden="true"><rect x="12" y="50" width="146" height="88" rx="7" fill="#14231c"/><path d="M24 78H146M24 104H146M68 104V128M108 104V128" stroke="#fff" stroke-width="2.5"/><text x="26" y="72" font-family="Gochi Hand,cursive" font-size="17" fill="#fff">Kaitlyn's films</text><text x="26" y="97" font-family="Gochi Hand,cursive" font-size="16" fill="#f2b8c6" textLength="118" lengthAdjust="spacingAndGlyphs">writer, director, producer</text><text x="26" y="124" font-family="Gochi Hand,cursive" font-size="16" fill="#fff">roll 5</text><text x="74" y="124" font-family="Gochi Hand,cursive" font-size="16" fill="#fff">sc 6</text><text x="113" y="124" font-family="Gochi Hand,cursive" font-size="16" fill="#fff">take 1</text>
+  <g class="clap"><path d="M12 48V26Q12 22 16 22H154Q158 22 158 26V48Z" fill="#fff" stroke="#14231c" stroke-width="4"/><path d="M30 22h24L38 48H14ZM78 22h24L86 48H62ZM126 22h24l-16 26h-24Z" fill="#14231c"/><circle cx="20" cy="42" r="4" fill="#b4475f"/></g></svg></button>
+<button class="fly" id="fEng" data-to="engineering"><b>Engineering</b><span class="tip"><svg viewBox="0 0 78 40"><path d="M6 6C10 30 38 38 70 24M58 14L71 24L60 36"/></svg></span>
+  <svg viewBox="0 0 170 140" aria-hidden="true"><path d="M30 18V8M48 18V8M66 18V8M84 18V8M102 18V8M120 18V8M138 18V8" stroke="#86a699" stroke-width="6"/><rect x="10" y="16" width="150" height="122" rx="9" fill="#1d4637" stroke="#fff" stroke-width="4"/><path d="M30 38H56V60M30 116H50V98M140 116H118V98M85 122V104M140 60H118" fill="none" stroke="#86a699" stroke-width="4" stroke-linejoin="round"/><path d="M50 68H42M50 80H42M50 92H42M120 68h8M120 80h8M120 92h8" stroke="#cfe0d3" stroke-width="6"/><rect x="50" y="56" width="70" height="48" rx="4" fill="#14231c"/><circle cx="59" cy="65" r="3.5" fill="#86a699"/><text x="85" y="87" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="20" fill="#fff">build!</text><g fill="#dce8dd"><circle cx="28" cy="38" r="6"/><circle cx="28" cy="116" r="6"/><circle cx="142" cy="116" r="6"/><circle cx="85" cy="124" r="6"/></g><rect class="led" x="112" y="30" width="16" height="10" rx="2"/><rect class="led" x="134" y="30" width="16" height="10" rx="2"/></svg></button>
+<div id="wipe"></div>
 
-    <div class="intro">
-      <p class="intro-label">Hi, I'm</p>
-      <h1>Kaitlyn <em>Ooi</em></h1>
-      <p class="intro-bio">
-        I'm studying Electrical and Computer Engineering at the University of Southern California, with a minor in Cinematic Arts. I love building things, watching and making films, exploring new places (solo travelling), and meeting people along the way. When I'm free, you'll probably find me hunting for coffee, hiking, reading, or learning new sports&mdash;most recently I've tried squash, fencing, and ice hockey.
-      </p>
-    </div>
+<style>
+#skills{display:grid;grid-template-columns:1fr 1.5fr;border-block:2px solid var(--ink)}
+#skills>div>.go{margin-top:20px}#skills>div{padding:clamp(40px,6vw,80px) var(--gut)}
+#skills .f{background:var(--pink)}#skills .e{background:var(--cobalt);color:#fff}
+.slot{height:130px;margin-bottom:26px}
+#skills h2{font-size:clamp(38px,4.6vw,62px);margin-bottom:24px}
+.st{display:flex;flex-wrap:wrap;gap:9px}
+.st li{background:#fff9f7;color:var(--ink);padding:3px 11px;border:2px solid var(--ink);border-radius:8px;font-weight:500;font-size:15px}
+.f .st li{font:24px/1.1 "Gochi Hand",cursive;padding:9px 15px}.f .st li:nth-child(odd){transform:rotate(-2.5deg)}.f .st li:nth-child(3n){transform:rotate(2deg)}
+.more{font-size:29px;margin:34px 0 6px;max-width:11em}
+.e dl{margin:0;display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:16px 20px}.e dt{font-weight:700;padding-top:4px}.e dd{margin:0}
+@media(max-width:820px){#skills{grid-template-columns:minmax(0,1fr)}.e dl{grid-template-columns:minmax(0,1fr);gap:8px}.e dd{margin-bottom:14px}}
+</style>
+<section id="skills" aria-label="Skills">
+  <div class="f"><div class="slot" id="sl"></div><h2>Film skills</h2><dl><dt>Writing and directing</dt><dd><ul class="st"><li>Screenwriting</li><li>Story structure</li><li>Dialogue</li><li>Directing</li></ul></dd><dt>Producing</dt><dd><ul class="st"><li>Budgeting</li><li>Scheduling</li><li>Sponsorship</li><li>Crew hiring</li><li>Casting</li><li>Location scouting</li><li>Permits</li><li>Call sheets</li><li>Team leadership</li><li>Post-production oversight</li></ul></dd><dt>Editing and sound</dt><dd><ul class="st"><li>Video editing</li><li>Sound design</li><li>Foley</li><li>Pro Tools</li></ul></dd><dt>Social media</dt><dd><ul class="st"><li>Instagram</li><li>LinkedIn</li><li>Xiaohongshu</li><li>Branding</li><li>Event promotion</li></ul></dd></dl><a class="go" href="#film">Films</a></div>
+  <div class="e"><div class="slot" id="sr"></div><h2>Engineering skills</h2><dl id="sk"></dl><a class="go" href="#engineering">Projects</a></div>
+</section>
 
-  </div>
-</main>
+<style>
+#engineering{background:var(--cobalt);color:#fff;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:34px 34px}
+#engineering .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px}
+#engineering h3.sub{font:30px/1.1 "Gochi Hand",cursive;margin:46px 0 20px;color:var(--butter)}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 44px}
+.chip{position:relative;padding:26px 24px 24px;grid-column:span 3;display:flex;flex-direction:column;gap:12px}
+.chip.t{grid-column:span 2}
+.chip::before{content:"";position:absolute;inset:20px -13px;z-index:-1;background:repeating-linear-gradient(#cfe0d3 0 10px,transparent 10px 26px)}
+.chips{isolation:isolate}
+.hd{display:flex;align-items:center;gap:16px}.hd svg{width:68px;height:68px;flex:none;border:2px solid var(--ink);border-radius:8px;transform:rotate(-3deg)}.chip:nth-child(even) .hd svg{transform:rotate(3deg)}.hd h3{font:400 24px/1.1 Shrikhand,serif}
+.chip p{font-size:15.5px}.chip .tg{font-size:14px;color:#2f443a;font-weight:500}
+.chip details{border:2px solid var(--ink);border-radius:8px;margin-top:auto;padding:0 14px;background:var(--paper)}.chip details:hover{background:#edf3ef}.chip details ul{padding-bottom:12px}.chip details p{padding-bottom:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:27px;font-weight:600;color:var(--cobalt)}details[open] summary::after{content:"\2212"}
+.chip details li{font-size:15px;padding:3px 0 3px 18px;position:relative}.chip details li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;background:var(--cobalt)}
+.chip.wide{grid-column:span 6;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 34px;padding:26px}
+.wide>div{display:flex;flex-direction:column;gap:14px}
+.view{aspect-ratio:4/3;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff9f7}.view img{width:100%;height:100%;object-fit:contain;display:block}
+.tabs button{min-height:44px;padding:0 15px;border:2px solid var(--ink);border-radius:8px;background:var(--butter);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}.tabs button:hover{background:#fff9f7}.tabs [aria-pressed=true]{background:var(--cobalt);color:#fff;box-shadow:none;transform:translate(3px,3px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}.nums div{background:#edf3ef;border:2px solid var(--ink);border-radius:8px;padding:10px 12px}.nums dt{font-size:14px;line-height:1.25}.nums dd{margin:0 0 2px;font:400 20px/1.1 Shrikhand,serif;white-space:nowrap}
+@media(max-width:900px){.chip,.chip.t,.chip.wide{grid-column:span 6}.chip.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:1180px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="engineering"><div class="in">
+  <div class="top"><h2>Engineering</h2><div class="row"><a class="go" href="https://github.com/KaitlynOoi">GitHub</a><a class="go" href="https://www.linkedin.com/in/kaitlyn-ooi/">LinkedIn</a></div></div>
+  <h3 class="sub">Circuit design</h3><div class="chips"><article class="card chip wide">
+    <div><div class="view"><img id="otaImg" src="assets/home/ota-real.jpg" style="object-fit:cover" alt="The finished amplifier board with parts soldered on"></div>
+      <div class="row tabs" id="otaTabs"><button aria-pressed="true" data-s="assets/home/ota-real.jpg" data-a="The finished amplifier board with parts soldered on">Real board</button><button aria-pressed="false" data-s="assets/home/ota-schematic.png" data-a="Schematic of the five-transistor OTA with its bias branch">Schematic</button><button aria-pressed="false" data-s="assets/home/ota-board.jpg" data-a="KiCad 3D view of the amplifier circuit board">Board in 3D</button><button aria-pressed="false" data-s="assets/home/ota-gain.jpg" data-a="LTspice plot of gain and phase against frequency">Gain plot</button></div></div>
+    <div><div class="hd"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M0 0H68V68H0Z" fill="#dce8dd"/><path d="M34 6v10M34 52v10M34 16h12v36H34M46 16v36M22 34h12M30 22v24M22 22v24M12 34h10" fill="none" stroke="#14231c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="16" r="4" fill="#b4475f"/><circle cx="34" cy="52" r="4" fill="#b4475f"/></svg><h3>Five-Transistor OTA</h3></div>
+      <p>An op-amp built from individual MOSFETs, soldered and tested.</p>
+      <dl class="nums"><div><dd>56 dB</dd><dt>gain</dt></div><div><dd>72 kHz</dd><dt>bandwidth</dt></div><div><dd>30 MHz</dd><dt>unity gain</dt></div><div><dd>68&deg;</dd><dt>phase margin</dt></div></dl>
+      <p class="tg">Simulated values. LTspice, KiCad, Analog Design, PCB Layout</p>
+      <details open><summary>Details</summary><ul><li>NMOS differential pair, PMOS current-mirror load, tail current source</li><li>2N7002 and BSS84 transistors on &plusmn;5 V supplies, using 19 mW</li><li>Measured in the lab: about 23.5 dB gain and 32 dB CMRR, both above the 20 dB spec</li><li>Bias voltage within 4% of the design</li><li>2 &times; 2 inch board with matched pairs placed side by side</li><li>Also designed a three-stage version: 47 dB gain and about 48 &Omega; output resistance</li><li>Made with a lab partner for EE 348</li></ul></details><a class="go" href="https://github.com/KaitlynOoi/five-transistor-ota">GitHub</a></div>
+  </article></div>
+  <h3 class="sub">Embedded systems</h3><div class="chips" id="emb"></div>
+  <h3 class="sub">Software</h3><div class="chips" id="swe"></div>
+</div></section>
 
-<footer class="site-footer">
-  <p>&copy; 2026 Kaitlyn Ooi</p>
-  <a class="footer-email" href="mailto:kaitlyno@usc.edu">Email</a>
-</footer>
+<style>
+#film{background:var(--pink);overflow:hidden}
+#film .lead{max-width:62ch;margin-top:20px;font-size:17px}
+#film h3.sub,#writing h3.sub{font:34px/1.1 "Gochi Hand",cursive;margin:0}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:44px 0 16px}
+.sh button{width:50px;height:50px;border:2px solid var(--ink);border-radius:8px;background:var(--butter);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:22px;cursor:pointer;margin-left:12px}.sh button:hover{background:#fff9f7}.sh button:active{transform:translate(3px,3px);box-shadow:none}
+.strip{background:var(--ink);margin-inline:calc(var(--gut)*-1);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none}
+.reel{display:flex;gap:22px;width:max-content;padding:46px var(--gut);background:radial-gradient(#0000,#0000),repeating-linear-gradient(90deg,transparent 0 12px,var(--pink) 12px 30px) 0 14px/100% 16px no-repeat,repeating-linear-gradient(90deg,transparent 0 12px,var(--pink) 12px 30px) 0 calc(100% - 14px)/100% 16px no-repeat}
+.fr{width:min(430px,82vw);scroll-snap-align:start;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:9px}
+.fr .im{aspect-ratio:16/9;overflow:hidden;border-radius:8px;border:3px solid #fff;position:relative}.fr .im::after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;border:2px solid var(--ink);background:var(--butter);box-shadow:3px 3px 0 var(--ink)}.fr .im::before{content:"";position:absolute;z-index:1;left:50%;top:50%;border:solid transparent;border-width:12px 0 12px 20px;border-left-color:var(--ink);margin:-12px 0 0 -7px}.fr:hover .im::after{background:#fff9f7}.fr img,.fr .im svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.fr:hover img,.fr:hover .im svg{transform:scale(1.05)}
+.fr h4{margin:4px 0 0;font:400 25px/1.1 Shrikhand,serif}.fr .ro{color:var(--pink);font-weight:600;font-size:15px}.fr p{font-size:15px;color:#cfe0d3}.fr .go{margin-top:auto}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pg{padding:24px 24px 24px 42px;text-decoration:none;display:flex;flex-direction:column;gap:9px;position:relative;transition:transform .2s}
+.pg:nth-child(odd){transform:rotate(-1.2deg)}.pg:nth-child(3n+2){transform:rotate(1deg)}.pg:hover{transform:translateY(-6px)}
+.pg::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:9px;background:radial-gradient(circle,var(--pink) 4px,transparent 4.6px) 0 0/9px calc(50% - 4px)}
+.pg p{font-size:15px}.pg h3{font:400 23px/1.15 Shrikhand,"Noto Sans SC","PingFang SC",sans-serif}.pg p{margin-bottom:8px}.pg .go{margin-top:auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 60px}
+.pol{display:flex;gap:20px}.pol a{flex:1;padding:12px 12px 16px;text-decoration:none;transform:rotate(-3deg);transition:transform .2s}.pol a+a{transform:rotate(2.5deg) translateY(12px)}.pol a:hover{transform:rotate(0)}
+.pol svg{width:100%;display:block}.pol span{display:block;font:22px/1.1 "Gochi Hand",cursive;margin-top:10px}.pol svg{border:2px solid var(--ink);border-radius:4px}.pol .go{display:inline-flex;font:600 15px "Instrument Sans",sans-serif}
+.mk{display:grid;gap:20px}.mk li{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center}.mk h4{margin:0 0 4px;font:400 22px/1.15 Shrikhand,serif}.mk p{font-size:15px}
+@media(max-width:900px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pages,.mk li{grid-template-columns:minmax(0,1fr)}.pol{gap:14px}.pol .go{padding:0 9px}}
+</style>
+<section class="band" id="film"><div class="in" style="max-width:none">
+  <div class="in"><h2>Film</h2><p class="lead">I'm a Malaysian writer, director, and producer based between Malaysia and Los Angeles. Writing and making films is a way of living and understanding myself. My work is a way for me to explore the people, moments, and ideas I care about and hopefully make someone else feel seen too. The films I love are on <a href="https://letterboxd.com/Kaitlyn14/">Letterboxd</a>.</p>
+  <div class="sh"><h3 class="sub">Short films</h3><div><button id="prev" aria-label="Previous film">&#8592;</button><button id="next" aria-label="Next film">&#8594;</button></div></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Short films, scrolls sideways"><div class="reel" id="reel"></div></div>
+  <div class="in"><div class="sh"><h3 class="sub">Screenplays</h3></div><div class="pages" id="pages"></div>
+  <div class="two"><div><div class="sh"><h3 class="sub">Photography</h3></div><div class="pol">
+    <a class="card" href="https://www.instagram.com/p/C420_LHvMsB/"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#f2b8c6"/><circle cx="130" cy="84" r="34" fill="#fff3ee"/><path d="M0 130Q60 96 110 128T200 116V200H0Z" fill="#7fa38f"/><path d="M0 160Q80 130 200 164V200H0Z" fill="#1d4637"/><path d="M34 34h28M34 34v28M166 166h-28M166 166v-28" stroke="#fff" stroke-width="5" fill="none"/></svg><span>Cinematic framing</span><span class="go">Instagram</span></a>
+    <a class="card" href="https://www.instagram.com/p/C1gcOUavWOg/"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#14231c"/><path d="M60 0H130L190 200H80Z" fill="#2d5a49"/><path d="M84 0H112L160 200H104Z" fill="#e9a9b9"/><path d="M0 164H200V200H0Z" fill="#0b1611"/><path d="M118 164V112q10-14 20 0V164Z" fill="#0b1611"/><circle cx="128" cy="97" r="10" fill="#0b1611"/></svg><span>Mood and shadow</span><span class="go">Instagram</span></a></div></div>
+  <div><div class="sh"><h3 class="sub">Digital strategy</h3></div><ul class="mk">
+    <li class="card"><div><h4>SAE Sunway</h4><p>Instagram management. Student community curation, event promotion, and consistent audience engagement. Grew participation by 30%.</p></div><a class="go" href="https://www.instagram.com/saesunway/">Open</a></li>
+    <li class="card"><div><h4>Collegizer</h4><p>LinkedIn branding. B2B marketing, corporate identity optimization, and strategic networking assets for a VC-backed EdTech startup.</p></div><a class="go" href="http://linkedin.com/company/collegizer">Open</a></li>
+    <li class="card"><div><h4>Lifestyle curation</h4><p>Xiaohongshu 小红书. Visual algorithm-driven layout design, localized trending content, and platform-native creative assets.</p></div><a class="go" href="https://xhslink.com/m/8mzGYTNaeEK">Open</a></li></ul></div></div></div>
+</div></section>
 
+<style>
+.last{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:50px 70px}
+.last h2{font-size:clamp(40px,5vw,62px);margin-bottom:26px}
+.post{display:block;text-decoration:none;padding:24px}.post+.post{margin-top:26px}
+.post h3{font:400 25px/1.15 Shrikhand,"Noto Sans SC","PingFang SC",sans-serif}.post p{margin:8px 0}.post small{display:block;font-size:14px;font-weight:600;margin-bottom:16px}
+.card.memo{background:var(--butter);margin-top:88px;padding:34px 30px 30px;position:relative;transform:rotate(1.2deg);align-self:start}@media(max-width:860px){.card.memo{margin-top:0}}
+.memo::before{content:"";position:absolute;top:-15px;left:calc(50% - 55px);width:110px;height:30px;background:var(--pink);border:2px solid var(--ink);transform:rotate(-3deg)}
+.memo p{font-size:17px}.dood{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.dood svg{width:15%;max-width:56px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.last{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#fff;padding:34px var(--gut);display:flex;flex-wrap:wrap;gap:14px;align-items:center}footer .big{font:clamp(26px,4vw,40px)/1.1 Shrikhand,serif;margin-right:auto}
+</style>
+<section class="band"><div class="in last">
+  <div id="writing"><h2>Writing</h2>
+    <a class="card post" href="blog/posts/sheng-sheng-bu-xi.html"><h3>生生不息</h3><p>An essay about my grandmother and old Penang: filming a documentary that became something else, and the stories that don't survive the camera.</p><small>Personal essay</small><span class="go">Read</span></a>
+    <a class="card post" href="blog/posts/early-childhood-literacy-and-college-admission.html"><h3>Early Childhood Literacy Exposure and Selective College Admission</h3><p>On how storytelling ability, developed years before anyone applies to college, quietly decides who gets in, and what closing that gap could look like.</p><small>Dec 2025, Writ 150</small><span class="go">Read</span></a></div>
+  <div class="card memo" id="about"><h2>About me</h2><p>I'm studying Electrical and Computer Engineering at the University of Southern California, with a minor in Cinematic Arts. I love building things, watching and making films, exploring new places (solo travelling), and meeting people along the way. When I'm free, you'll probably find me hunting for coffee, hiking, reading, or learning new sports. Most recently I've tried squash, fencing, and ice hockey.</p>
+    <div class="dood" aria-hidden="true"><svg viewBox="0 0 50 50"><path d="M8 18H36V34Q36 42 28 42H16Q8 42 8 34ZM36 22q9 0 9 7t-9 7M16 12q-3-4 0-8M26 12q-3-4 0-8"/></svg><svg viewBox="0 0 50 50"><path d="M3 42L19 14L28 28L34 20L47 42ZM14 23L19 27L24 22"/></svg><svg viewBox="0 0 50 50"><path d="M25 12Q15 5 4 9V40Q15 36 25 43Q35 36 46 40V9Q35 5 25 12V43"/></svg><svg viewBox="0 0 50 50"><ellipse cx="18" cy="17" rx="12" ry="14" transform="rotate(-35 18 17)"/><path d="M27 28L43 46M10 12L26 22M9 21L21 28M17 6L20 28M42 12a4 4 0 1 0 .1 0"/></svg><svg viewBox="0 0 50 50"><path d="M30 4L20 36Q18 42 10 42H5M36 40h9v5h-9z"/></svg></div></div>
+</div></section>
+<footer><span class="big">Say hi</span><a class="go" href="mailto:kaitlyno@usc.edu">kaitlyno@usc.edu</a><a class="go" href="https://github.com/KaitlynOoi">GitHub</a><a class="go" href="https://www.linkedin.com/in/kaitlyn-ooi/">LinkedIn</a><a class="go" href="https://letterboxd.com/Kaitlyn14/">Letterboxd</a><span>&copy; 2026 Kaitlyn Ooi</span></footer>
+
+<style>
+/* calmer finish: one quiet card, one quiet button, playful type only for name and section titles */
+body,#top{background-image:none}
+.fly>svg{animation:none}.tip{display:none}
+.fly b,.go,.tabs button,.sh button{background:#fff9f7;border-width:1.5px;box-shadow:none}
+.fly b{font:600 17px/1 "Instrument Sans",sans-serif;padding:11px 16px;transform:translateX(-50%)}
+.fly:hover b,.fly:focus-visible b,.go:hover,a:hover>.go,a:hover .go,.tabs button:hover,.sh button:hover{background:var(--ink);color:#fff;transform:none;box-shadow:none}
+.fly:hover b,.fly:focus-visible b{transform:translateX(-50%)}
+.tabs [aria-pressed=true]{transform:none}
+.card{border-width:1px;box-shadow:none}
+.chip::before{background:repeating-linear-gradient(#86a699 0 10px,transparent 10px 26px)}
+.hd svg,.chip:nth-child(even) .hd svg{transform:none;border-width:1px;width:56px;height:56px}
+.hd h3,.pg h3,.mk h4,.post h3,.fr h4,.nums dd{font-family:"Instrument Sans","Noto Sans SC","PingFang SC",sans-serif;font-weight:700;letter-spacing:-.01em}.hd h3{font-size:21px}.pg h3,.mk h4,.fr h4{font-size:20px}
+#engineering h3.sub,#film h3.sub,.f .st li,.pol span{font:600 21px/1.2 "Instrument Sans",sans-serif}
+.st li,.f .st li{border-width:1px;font:500 15px/1.5 "Instrument Sans",sans-serif;padding:4px 11px;transform:none!important}
+.chip details,.nums div,.view{border-width:1px}nav a{border-width:1px}nav .me{border:0}
+.pg,.pg:nth-child(n){transform:none}.card.memo{transform:none;background:#fff9f7}.memo::before{display:none}
+.fr .im{border-width:1px}.fr .im::after{border-width:1px;box-shadow:none;background:#fff9f7}
+@media(max-width:620px){#fFilm b,#fEng b{font-size:27px;padding:14px 18px;transform:none}}
+#writing h3.sub,#writing h2,.memo h2{color:var(--cobalt)}footer{background:var(--cobalt)}
+.f dl{margin:0}.f dt{font-weight:700;margin-bottom:7px}.f dd{margin:0 0 18px}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i), gh='https://github.com/KaitlynOoi/';
+const skills={
+'Programming':'C|C++|Python|Java|MATLAB|Verilog/SystemVerilog|TypeScript/JavaScript',
+'Hardware and embedded':'FPGA|Microcontrollers|Analog Circuits|Digital Logic|FSMs|SPI|UART|TCP/IP|SCPI',
+'Design and verification':'QSPICE|LTspice|Cadence|KiCad|QuestaSim|DPI-C|Testbenches|Waveform Analysis|Oscilloscopes|Soldering',
+'ML and signal processing':'Signal Processing|Image/Video Compression|Machine Learning|Neural Networks|TinyML',
+'Software and systems':'Linux|Jupyter|Git/GitHub|Docker|REST APIs|MySQL|AWS/GCP|React/Next.js|Node.js'};
+$('sk').innerHTML=Object.entries(skills).map(([k,v])=>`<dt>${k}</dt><dd><ul class="st">${v.split('|').map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('');
+
+const bg=c=>`<path d="M0 0H68V68H0Z" fill="${c}"/>`,P='fill="none" stroke="#14231c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"';
+const ic={
+'Magic Wand':bg('#f2b8c6')+`<path d="M14 56L42 28" stroke="#14231c" stroke-width="8" stroke-linecap="round"/><path d="M48 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#dce8dd" stroke="#14231c" stroke-width="2.5"/><path d="M18 14v8M14 18h8M56 46v8M52 50h8" ${P}/>`,
+'Eat Me First':bg('#dce8dd')+`<rect x="18" y="8" width="32" height="52" rx="5" fill="#fff" stroke="#14231c" stroke-width="3.5"/><path d="M18 28H50M25 16v6M25 35v10" ${P}/><circle cx="41" cy="46" r="6" fill="#b4475f"/>`,
+'Medisense':bg('#fff')+`<path d="M34 58C8 40 10 14 24 14Q32 14 34 22Q36 14 44 14C58 14 60 40 34 58Z" fill="#b4475f" stroke="#14231c" stroke-width="3"/><path d="M8 36H24l5-9 8 17 5-8H60" fill="none" stroke="#14231c" stroke-width="3.5" stroke-linejoin="round"/>`,
+'EE109 Embedded Systems':bg('#cfe0d3')+`<path d="M24 8v52M34 8v52M44 8v52M8 24h52M8 34h52M8 44h52" stroke="#14231c" stroke-width="3"/><rect x="17" y="17" width="34" height="34" rx="4" fill="#14231c"/><circle cx="26" cy="26" r="3" fill="#dce8dd"/>`,
+'LTspice Op-Amp Automation Tool':bg('#dce8dd')+`<path d="M22 14V54L54 34Z" fill="#fff" stroke="#14231c" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 25H22M8 43H22M54 34h8M27 25h6M30 40v6M27 43h6" ${P}/>`,
+'LTspice to QSpice Conversion Tool':bg('#f2b8c6')+`<rect x="8" y="10" width="28" height="22" rx="3" fill="#fff" stroke="#14231c" stroke-width="3"/><rect x="32" y="38" width="28" height="22" rx="3" fill="#1d4637" stroke="#14231c" stroke-width="3"/><path d="M44 16q10 2 9 14M48 26l5 5 5-6M24 54q-10-2-9-14M10 44l5-5 5 6" ${P}/>`,
+'Flighttrack':bg('#cfe0d3')+`<path d="M8 38L60 12L42 58L32 42Z" fill="#fff" stroke="#14231c" stroke-width="3" stroke-linejoin="round"/><path d="M32 42L60 12" ${P}/>`,
+'IDX Property Search':bg('#fff')+`<path d="M8 32L30 12L52 32V54H8Z" fill="#f2b8c6" stroke="#14231c" stroke-width="3" stroke-linejoin="round"/><circle cx="43" cy="41" r="11" fill="#dce8dd" stroke="#14231c" stroke-width="3"/><path d="M51 49L60 59" ${P}/>`,
+'USC SMSA Website':bg('#f2b8c6')+`<rect x="8" y="12" width="52" height="44" rx="4" fill="#fff" stroke="#14231c" stroke-width="3"/><path d="M8 23H60M15 17.500h.1M22 17.500h.1" ${P}/><path d="M34 50C22 42 24 31 30 31q3 0 4 4 1-4 4-4c6 0 8 11-4 19z" fill="#b4475f"/>`};
+const emb=[
+['Magic Wand','A 3D-printed wand that turns gestures into actions. An ESP32-S3 captures each motion and sends it over MQTT to a laptop, where a Random Forest recognizes it, then changes slides or music or toggles a second ESP32 lamp. Built with Celine Tsai for EE 250.',['ESP-IDF / FreeRTOS firmware sampling an MPU6050 at 100 Hz','80 time and FFT features per gesture, trained on 480 recorded samples','96% cross-validated accuracy across 6 gesture classes','Live web dashboard over MQTT WebSockets'],'C, ESP32-S3, FreeRTOS, MQTT, Python, scikit-learn',gh+'gesture-wand'],
+['Eat Me First','A fridge, freezer, or pantry sensor pod paired with a phone web app. It tracks your food, warns you before it goes off, and suggests recipes that use whatever expires soonest.',['ESP32-S3 pod with temperature sensing, LCD, and status LED','Spoilage forecast that adjusts to real storage temperature','Barcode scanning and on-phone produce recognition','Phone alerts and recipes ranked by what expires first'],'C++, ESP32-S3, Node.js, Express, TensorFlow.js, Firebase',gh+'eat-me-first'],
+['Medisense','A medical and health application designed to streamline patient-facing workflows. Built with a focus on accessibility, data clarity, and practical healthcare utility.',['Patient-centric interface design','Health data management and display','Clean, accessible UI for medical contexts'],'Arduino, C++, BLE, MAX30102, Embedded',gh+'Medisense'],
+['EE109 Embedded Systems','A semester of embedded systems labs and a capstone project written in C, exploring low-level hardware control including GPIO, PWM-driven buzzers, rotary encoders, and LED matrices.',['8 progressive labs from I/O to system integration','Buzzer, encoder & LED hardware drivers','Capstone project tying all components together','Makefiles for cross-compilation workflow'],'C, Makefile, Embedded, Hardware',gh+'ee109']];
+const swe=[
+['LTspice Op-Amp Automation Tool','A Python automation pipeline that runs LTspice simulations in batch mode, dynamically swaps op-amp models, executes multiple testbenches, and extracts measurement results automatically from simulation logs.',['Auto-detects LTspice installation on Windows','Batch runs multiple .asc testbenches automatically','Injects op-amp models into LTspice schematics','Parses .log files to extract measurement data'],'Python, LTspice, Automation, Tkinter, Regex',gh+'LTspice-automation'],
+['LTspice to QSpice Conversion Tool','A CLI + GUI tool that converts LTspice .asc schematics into QSpice-compatible .qsch files, then patches every known LTspice/QSpice incompatibility so the result actually simulates. Verified against real production circuits.',['Resolves each component to its real QSpice-drawable symbol','Fixes logic gates, switches, coupled inductors, missing models','Verified on a CLLC resonant converter and a CV+CC control loop','Packaged as a standalone .exe with PyInstaller'],'Python, LTspice, QSpice, PyInstaller',gh+'asc_to_qsch'],
+['Flighttrack','A self-hosted flight price monitor, deployed to a VPS and shared with friends. Runs a background scraper on a schedule, then alerts through a Telegram bot and a remote MCP server so anyone can ask Claude about their tracked flights.',['Telegram bot: /track, /list, /stop, instant price-drop alerts','Remote MCP server (Streamable HTTP) with per-user scoped tokens','Scheduler + scraper + bot all sharing one Postgres database','Deployed on a persistent VPS, not free-tier serverless'],'Python, Postgres, Docker, Telegram Bot API, MCP',gh+'flighttrack'],
+['IDX Property Search','A full-stack real estate search application built during an internship. Handles a dataset of 40,000+ property listings with paginated browsing, advanced filtering, and open house scheduling.',['Paginated results with city, ZIP, price, beds & baths filters','Property detail pages with open house schedules','Favorites system with persistent local storage','Dockerised MySQL for consistent environments'],'React, Node.js, Express, MySQL, Docker',gh+'idx-property-search'],
+['USC SMSA Website',"Designed and built the site for USC's Singapore-Malaysia Student Association: a community home page covering culture, events, and how to get involved. Live on GitHub Pages.",['Responsive layout, built with plain HTML/CSS/JS, no framework','Custom typography & photo-driven hero section','Deployed and live via GitHub Pages'],'HTML, CSS, JavaScript, Design','https://kaitlynooi.github.io/usc-smsa-website/','Visit']];
+const short={"Magic Wand": "A 3D-printed wand that turns gestures into actions.", "Eat Me First": "A fridge sensor and phone app that tell you what to eat first.", "Medisense": "A medical app that streamlines patient-facing workflows.", "EE109 Embedded Systems": "Embedded systems labs and a capstone project in C.", "LTspice Op-Amp Automation Tool": "Runs op-amp testbenches in batch and extracts the results.", "LTspice to QSpice Conversion Tool": "Converts LTspice schematics into QSpice files that simulate.", "Flighttrack": "A self-hosted flight price monitor with Telegram alerts.", "IDX Property Search": "Real estate search across 40,000+ listings.", "USC SMSA Website": "The site for USC's Singapore-Malaysia Student Association."};
+const chip=c=>([t,d,h,g,u,l],i)=>`<article class="card chip ${c&&i<3?'t':''}"><div class="hd"><svg viewBox="0 0 68 68" aria-hidden="true">${ic[t]}</svg><h3>${t}</h3></div><p>${short[t]||d}</p><p class="tg">${g}</p><details><summary>Details</summary><p>${d}</p><ul>${h.map(x=>`<li>${x.replace('&','&amp;')}</li>`).join('')}</ul></details><a class="go" href="${u}">${l||'GitHub'}</a></article>`;
+$('emb').innerHTML=emb.map(chip(0)).join('');$('swe').innerHTML=swe.map(chip(1)).join('');
+
+const S=s=>`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+const films=[
+['Before I Do, Where Are You?','Director, writer, editor','A narrative exploration of relationship dynamics, timing, and emotional crossroads. Selangor, Malaysia, December 2024.','https://www.youtube.com/watch?v=Yj2dKgGb8EE','Watch',S('<rect width="320" height="180" fill="#f7d3d8"/><path d="M160 0H320V180H160Z" fill="#8fb09d"/><circle cx="128" cy="92" r="42" fill="none" stroke="#fff3ee" stroke-width="11"/><circle cx="204" cy="92" r="42" fill="none" stroke="#fff3ee" stroke-width="11" stroke-dasharray="190 74" stroke-dashoffset="-30"/><path d="M116 40l12-15 12 15-12 11z" fill="#fff"/>')],
+['Under The Moon','Producer, APCA fall short','An atmospheric short built around mood, lighting, and intimate nocturnal themes. Los Angeles, 2025 to 2026.','https://www.youtube.com/watch?v=3CW5lXnyHcQ','Watch',S('<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#0f2a20"/><stop offset="1" stop-color="#5f8a76"/></linearGradient></defs><rect width="320" height="180" fill="url(#n)"/><circle cx="222" cy="66" r="40" fill="#fbdde0"/><circle cx="210" cy="56" r="7" fill="#eebdc7"/><circle cx="236" cy="78" r="10" fill="#eebdc7"/><path d="M0 140Q80 104 160 136T320 126V180H0Z" fill="#0c2219"/><path d="M84 124v-20q8-12 16 0v20zM108 124v-24q8-12 16 0v24z" fill="#0c2219"/><circle cx="92" cy="92" r="8" fill="#0c2219"/><circle cx="116" cy="88" r="8" fill="#0c2219"/>')],
+['Struggle','Director, writer, editor','A personal short film centred on mental health and self-reflection. Penang, Malaysia, May 2023.','https://drive.google.com/file/d/1fpxOYFjVT3yZ2nbt-XW9XkvRWFJANyi6/view?usp=sharing','Watch',S('<rect width="320" height="180" fill="#1d3a2f"/><path d="M0 112C70 112 82 96 120 88C170 76 206 40 180 34C146 26 122 96 158 128C196 158 236 92 198 66C166 46 110 74 126 116C140 152 214 140 214 100C214 70 160 58 150 92C142 126 200 124 230 112C262 100 280 112 320 112" fill="none" stroke="#fcf1ef" stroke-width="4" stroke-linecap="round"/>')],
+['VSA Marketing Short','Producer, APCA intern project','Led a team of three interns producing a marketing video for VSA, overseeing execution and post-production. Los Angeles, March 2026.','https://drive.google.com/file/d/1aMt2kONVKw2sLHfD795IePAZv-JpIACP/view?usp=sharing','Watch',S('<rect width="320" height="180" fill="#b4475f"/><path d="M104 74L196 38V142L104 108Z" fill="#dce8dd"/><rect x="78" y="72" width="32" height="38" rx="6" fill="#fff"/><path d="M112 110l10 36h20l-9-29z" fill="#fff"/><path d="M216 62l26-16M222 90h32M216 118l26 16" stroke="#fff" stroke-width="8" stroke-linecap="round"/>')],
+['Love is like a Drug','Writer, associate producer','An LGBTQ+ short film developed from concept through production, exploring infatuation and psychological dependency. Los Angeles, December 2025 to present.','https://drive.google.com/file/d/1ExbKcn8vmU_xiXj9OahTbTa7_Y8BGNvT/view?usp=sharing','Watch','<img src="assets/home/lovedrug.jpg" alt="Love is like a Drug title card">']];
+$('reel').innerHTML=films.map(([t,r,d,u,l,p])=>`<a class="fr" href="${u}"><div class="im">${p}</div><h4>${t}</h4><span class="ro">${r}</span><p>${d}</p><span class="go">${l}</span></a>`).join('');
+const D='https://docs.google.com/document/d/';
+$('pages').innerHTML=[
+['Before I Do, Where Are You?','Companion screenplay with precise pacing, structural dialogue, and clear cinematic cues rooted in themes of love and humor.','1HqqR-2o9ai-iPGKRPOX5IsAOKEXzw1jWrKbXiihLWf8/edit?usp=sharing'],
+['Love is like a Drug','LGBTQ+. A gritty, metaphorical exploration of infatuation, psychological dependency, and the highs and lows of complex relationships.','1tJ4PA1XgctZUWh0rdG5ugab-y1kSPIHISgFNs52nc8o/edit?usp=sharing'],
+['熱帶雨林','A screenplay exploring the lush tension and quiet emotion woven through tropical landscapes and the lives within them.','12l-bYfgtZTInh7qD09bJUQlLMQA2M7RaO7ig275lZDg/edit?usp=sharing'],
+['爺爺','A tender, intimate portrait of memory, generational bonds, and the quiet language shared between a grandchild and grandfather.','11pd9-HjU-iA1ewTidnTUF8AYp0tLeSNV/edit?usp=sharing&ouid=115761864943410616735&rtpof=true&sd=true'],
+['See You Tomorrow (再见)','A coming-of-age story about leaving for college and confronting a faded childhood friendship through old photographs and flashbacks.','1rq2n2kffUV-eABC-JzsNxqyHnXvPJ4eaAEAcCP75lH4/edit?usp=sharing'],
+['乐园 (Paradise)','A mother pushes her son toward constant achievement, mistaking possession and control for love, in a quiet study of parental recognition.','1B8zo57k2CQL6-RphrhGXonnNsORBGotqWjrE3SxqALA/edit?usp=sharing']
+].map(([t,d,u])=>`<a class="card pg" href="${D+u}"><h3>${t}</h3><p>${d}</p><span class="go">Read</span></a>`).join('');
+
+$('otaTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('otaTabs').children)x.setAttribute('aria-pressed',x==b);$('otaImg').src=b.dataset.s;$('otaImg').alt=b.dataset.a;$('otaImg').style.objectFit=/real|board/.test(b.dataset.s)?'cover':'contain';$('otaImg').parentNode.style.background=b.dataset.s=='assets/home/ota-gain.jpg'?'#000':'#fff'};
+const strip=$('strip'),step=n=>strip.scrollBy({left:n*(strip.querySelector('.fr').offsetWidth+22),behavior:calm.matches?'auto':'smooth'});
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+strip.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();step(e.key=='ArrowRight'?1:-1)}};
+
+/* the two objects fall from her palms to the skills section as you scroll */
+const pair=[[$('fFilm'),$('pl'),$('sl'),-1],[$('fEng'),$('pr'),$('sr'),1]];let A=[];
+const measure=()=>{const y=scrollY,k=Math.min(1,Math.max(.52,$('girl').getBoundingClientRect().width/900));
+  A=pair.map(([b,p,s])=>{const a=p.getBoundingClientRect(),c=s.getBoundingClientRect();return{x0:Math.max(85*k+4,Math.min(document.documentElement.clientWidth-85*k-4,a.left)),y0:a.top+y,x1:c.left+75,y1:c.bottom+y,k}});place()};
+const place=()=>pair.forEach(([b,,,dir],i)=>{const m=A[i];let p=Math.max(0,Math.min(1,(scrollY-20)/(m.y1-innerHeight*.62)));
+  if(calm.matches)p=p<.5?0:1;const e=p*p*(3-2*p),s=m.k+(.88-m.k)*e,x=m.x0+(m.x1-m.x0)*e,y=m.y0+(m.y1-m.y0)*p;
+  b.style.transform=`translate(${x-85}px,${y-b.offsetHeight}px) rotate(${dir*Math.sin(p*Math.PI)*28+dir*(1-p)*4}deg) scale(${s})`;b.classList.toggle('down',p>.12)});
+addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});
+const ro=new ResizeObserver(measure);ro.observe(document.body);document.fonts?.ready.then(measure);measure();
+
+const top_=$('top'),wipe=$('wipe');
+pair.forEach(([b],i)=>{const w=i?'eng':'film',on=()=>{if(scrollY<innerHeight*.5)top_.dataset.on=w},off=()=>delete top_.dataset.on;
+  b.onmouseenter=on;b.onfocus=on;b.onmouseleave=off;b.onblur=off;
+  b.onclick=async()=>{const t=$(b.dataset.to),go=()=>t.scrollIntoView({behavior:'instant'});
+    if(calm.matches||!wipe.animate)return go();
+    const r=b.getBoundingClientRect(),c=`${r.left+r.width/2}px ${r.top+r.height/2}px`;
+    wipe.style.background=i?'var(--cobalt)':'var(--pink)';wipe.style.visibility='visible';
+    await wipe.animate({clipPath:[`circle(0 at ${c})`,`circle(150vmax at ${c})`]},{duration:520,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).finished;
+    go();off();const f=wipe.animate({opacity:[1,0]},{duration:260});await f.finished;wipe.style.visibility='hidden';wipe.getAnimations().forEach(a=>a.cancel())}});
+}
+</script>
 </body>
 </html>
