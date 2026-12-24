@@ -47,20 +47,16 @@ nav .me{font:22px/44px Shrikhand,serif;margin-right:auto;white-space:nowrap;bord
 .wash{position:absolute;inset:0 50% 0 0;background:var(--pink);opacity:0;transition:opacity .3s;z-index:-1}
 .wash.r{inset:0 0 0 50%;background:var(--cobalt)}
 .stage[data-on=film] .wash.l,.stage[data-on=eng] .wash.r{opacity:1}
-h1 span{position:absolute;color:var(--pink);white-space:nowrap;transition:color .3s}
-h1 .k{left:50%;top:1%;transform:translateX(-50%) rotate(-3deg);font-size:min(22.5vw,45svh,360px)}
-h1 .o{right:max(4vw,calc(50% - 600px));bottom:1%;font-size:min(17vw,29svh,250px);transform:rotate(-3deg)}
-.stage[data-on=film] h1 span{color:#fff}.stage[data-on=eng] h1 span{color:var(--butter)}
 #girl{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:min(100vw,122svh,1020px);height:auto;overflow:visible;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 6px 5px #1c1a2033)}
 #head{transform-origin:600px 420px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .stage[data-on=film] #head{transform:rotate(-7deg)}.stage[data-on=eng] #head{transform:rotate(7deg)}
 .note{position:absolute;left:max(4vw,calc(50% - 600px));bottom:5%;font-size:clamp(20px,2.3vw,31px);max-width:9.5em;transform:rotate(-4deg)}
-@media(max-width:760px){.stage{height:auto;min-height:0;aspect-ratio:400/560;max-height:none}h1 .k{font-size:23.5vw;top:4%}h1 .o{font-size:20vw;top:20%;right:5vw;bottom:auto}.note{top:25%;bottom:auto;left:5vw;font-size:19px;max-width:8.5em}#girl{width:104vw}}
+@media(max-width:760px){.stage{height:auto;min-height:0;aspect-ratio:400/560;max-height:none}.note{top:25%;bottom:auto;left:5vw;font-size:19px;max-width:8.5em}#girl{width:104vw}}
 </style>
 <header class="stage" id="top">
   <div class="wash l"></div><div class="wash r"></div>
-  <h1 aria-label="Kaitlyn Ooi"><span class="k" aria-hidden="true">Kaitlyn</span><span class="o" aria-hidden="true">Ooi</span></h1>
-  <svg id="girl" viewBox="180 170 840 590" role="img" aria-label="Illustration of a girl holding out both palms">
+  <svg class="bgd" viewBox="180 170 840 590" aria-hidden="true"><g class="strip" fill="none"><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#f8d3da" stroke-width="124"/><path class="roll" d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#fcf1ef" stroke-width="108" stroke-dasharray="14 14"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#f8d3da" stroke-width="84"/><path class="roll" d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#fbe6e8" stroke-width="72" stroke-dasharray="100 12"/></g><g transform="translate(1200 0) scale(-1 1)" fill="none"><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#bcd4c4" stroke-width="124"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#e3eee5" stroke-width="110"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#bcd4c4" stroke-width="34"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#e3eee5" stroke-width="22"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#bcd4c4" stroke-width="6"/><path class="sig" d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#ee9fb3" stroke-width="10" stroke-linecap="round"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#b4d0c0" stroke-width="80" stroke-dasharray="6 8 6 8 6 8 6 64"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#b4d0c0" stroke-width="56" stroke-dasharray="54 58" stroke-dashoffset="3"/><path d="M-520 470C-330 330 -190 420 -90 540S150 770 330 660S520 560 640 640" stroke="#e3eee5" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 112" stroke-dashoffset="-8"/></g><g class="cor"><g transform="translate(18 48) rotate(-12)"><circle r="78" fill="#f8d3da"/><g fill="#fcf1ef"><circle r="11"/><circle r="19" cx="0" cy="-45"/><circle r="19" cx="43" cy="-14"/><circle r="19" cx="26" cy="36"/><circle r="19" cx="-26" cy="36"/><circle r="19" cx="-43" cy="-14"/></g></g><g transform="translate(1182 48) rotate(12)"><circle r="78" fill="#cfe0d3"/><g fill="none" stroke="#fcf1ef" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-26 -36V36L36 0Z" fill="#fcf1ef"/><path d="M-54 -18H-26M-54 18H-26M36 0H60"/><path d="M-18 -16H-6M-18 16H-6M-12 10V22" stroke="#86a699" stroke-width="5"/></g></g></g></svg><h1 aria-label="Kaitlyn Ooi"><svg class="nm" viewBox="180 170 840 590" aria-hidden="true"><g class="wide"><g transform="translate(100 276) rotate(-41.3)"><text class="l" style="--i:0" font-size="206" text-anchor="middle">K</text></g><g transform="translate(216 185) rotate(-22.1)"><text class="l" style="--i:1" font-size="206" text-anchor="middle">a</text></g><g transform="translate(319 164) rotate(-22.9)"><text class="l" style="--i:2" font-size="206" text-anchor="middle">i</text></g><g transform="translate(390 122) rotate(-8.3)"><text class="l" style="--i:3" font-size="206" text-anchor="middle">t</text></g><g transform="translate(471 124) rotate(-10.8)"><text class="l" style="--i:4" font-size="206" text-anchor="middle">l</text></g><g transform="translate(569 92) rotate(1.1)"><text class="l" style="--i:5" font-size="206" text-anchor="middle">y</text></g><g transform="translate(703 127) rotate(13.6)"><text class="l" style="--i:6" font-size="206" text-anchor="middle">n</text></g><g transform="translate(891 177) rotate(16.3)"><text class="l" style="--i:7" font-size="206" text-anchor="middle">O</text></g><g transform="translate(1025 226) rotate(36.1)"><text class="l" style="--i:8" font-size="206" text-anchor="middle">o</text></g><g transform="translate(1096 304) rotate(46.3)"><text class="l" style="--i:9" font-size="206" text-anchor="middle">i</text></g></g><g class="ph"><g transform="translate(306 -26) rotate(-26.5)"><text class="l" style="--i:0" font-size="188" text-anchor="middle">K</text></g><g transform="translate(427 -80) rotate(-7.6)"><text class="l" style="--i:1" font-size="188" text-anchor="middle">a</text></g><g transform="translate(522 -74) rotate(-8.6)"><text class="l" style="--i:2" font-size="188" text-anchor="middle">i</text></g><g transform="translate(592 -96) rotate(5.7)"><text class="l" style="--i:3" font-size="188" text-anchor="middle">t</text></g><g transform="translate(662 -76) rotate(3.1)"><text class="l" style="--i:4" font-size="188" text-anchor="middle">l</text></g><g transform="translate(755 -85) rotate(14.8)"><text class="l" style="--i:5" font-size="188" text-anchor="middle">y</text></g><g transform="translate(864 -23) rotate(27.0)"><text class="l" style="--i:6" font-size="188" text-anchor="middle">n</text></g><g transform="translate(483 104) rotate(-3.4)"><text class="l" style="--i:7" font-size="196" text-anchor="middle">O</text></g><g transform="translate(618 115) rotate(9.7)"><text class="l" style="--i:8" font-size="196" text-anchor="middle">o</text></g><g transform="translate(715 124) rotate(4.1)"><text class="l" style="--i:9" font-size="196" text-anchor="middle">i</text></g></g></svg></h1>
+  <svg id="girl" preserveAspectRatio="xMidYMax meet" viewBox="180 170 840 590" role="img" aria-label="Illustration of a girl holding out both palms">
     <defs>
       <clipPath id="L"><path d="M0 0H600V900H0z"/></clipPath><clipPath id="R"><path d="M600 0h700V900H600z"/></clipPath>
       <g id="arm">
@@ -105,7 +101,7 @@ h1 .o{right:max(4vw,calc(50% - 600px));bottom:1%;font-size:min(17vw,29svh,250px)
 .tip{position:absolute;top:34px;right:calc(100% + 2px);width:112px;font:400 27px/1 "Gochi Hand",cursive;transition:opacity .2s}#fEng .tip{right:auto;left:calc(100% + 2px)}.tip svg{width:78px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;margin:6px 0 0 26px}#fEng .tip svg{transform:scaleX(-1);margin-left:4px}.stage[data-on=eng]~#fEng .tip{color:#fff}.stage[data-on=eng]~#fEng .tip svg{stroke:#fff}
 .fly.down .tip{opacity:0}@media(max-width:1180px){.tip{display:none}}
 .fly.down b{opacity:0}
-@media(max-width:620px){.fly b{font-size:34px;border-width:3px}#fEng b{left:auto;right:4px;font-size:26px;padding:9px 11px 10px;transform:rotate(-3deg)}#fFilm b{left:0;transform:rotate(-3deg)}}
+@media(max-width:620px){.fly b{font-size:34px;border-width:3px}#fEng b{left:auto;right:14px;font-size:26px;padding:9px 11px 10px;transform:rotate(-3deg)}#fFilm b{left:12px;transform:rotate(-3deg)}}
 .clap{transform-origin:14px 48px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .fly:hover .clap,.fly:focus-visible .clap{transform:rotate(-24deg)}.fly:active .clap{transform:none}
 .led{fill:#f2b8c6}.fly:hover .led,.fly:focus-visible .led{animation:blink .5s steps(2,jump-none) infinite}
@@ -252,6 +248,24 @@ body,#top{background-image:none}
 @media(max-width:620px){#fFilm b,#fEng b{font-size:27px;padding:14px 18px;transform:none}}
 #writing h3.sub,#writing h2,.memo h2{color:var(--cobalt)}footer{background:var(--cobalt)}
 .f dl{margin:0}.f dt{font-weight:700;margin-bottom:7px}.f dd{margin:0 0 18px}
+@media(min-width:901px){.fly b{font-size:21px;padding:12px 17px}}
+/* name: letters on an arch behind the girl, drawn in her coordinates so it always clears her head */
+.stage{--u:min(clamp(540px,100svh - 60px,900px)/825,100vw/1320)}
+h1{margin:0;color:var(--cobalt);transition:color .3s}
+
+.nm{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);height:auto;overflow:visible;font-family:Shrikhand,Georgia,serif;fill:var(--pink);stroke:var(--cobalt);stroke-width:13;stroke-linejoin:round;paint-order:stroke fill}
+@media(min-width:761px){.stage{max-height:min(900px,72vw)}}
+#girl,.nm,.bgd{width:calc(var(--u)*840)}.nm .ph{display:none}
+.l{transform-box:fill-box;transform-origin:50% 100%;animation:drop .8s calc(var(--i)*65ms) cubic-bezier(.3,0,.4,1) both}
+.nm g g:hover .l{animation:boing .7s}
+@keyframes drop{0%{transform:translateY(-420px)}45%{transform:none}52%{transform:scale(1.12,.8)}68%{transform:translateY(-34px) scale(.96,1.06)}84%{transform:scale(1.05,.94)}100%{transform:none}}
+@keyframes boing{0%,100%{transform:none}18%{transform:scale(1.14,.78)}45%{transform:translateY(-30px) scale(.94,1.1)}72%{transform:scale(1.06,.92)}}
+@media(max-width:760px){.stage{aspect-ratio:400/500}#girl,.nm,.bgd{width:104vw}.cor{display:none}.nm .wide{display:none}.nm .ph{display:inline}}
+/* background: film strip on her film side, circuit lines on her engineering side; each moves only while its button is hovered */
+.bgd{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);height:auto;overflow:visible;pointer-events:none}
+.sig{opacity:0;transition:opacity .2s}.sig{stroke-dasharray:30 194}
+.stage[data-on=film] .roll{animation:roll 1.6s linear infinite}.stage[data-on=eng] .sig{opacity:1;animation:sig 1.5s linear infinite}
+@keyframes roll{to{stroke-dashoffset:-112}}@keyframes sig{to{stroke-dashoffset:-224}}
 </style>
 <script>
 {
