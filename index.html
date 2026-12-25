@@ -122,10 +122,7 @@ nav .me{font:22px/44px Shrikhand,serif;margin-right:auto;white-space:nowrap;bord
 .f .st li{font:24px/1.1 "Gochi Hand",cursive;padding:9px 15px}.f .st li:nth-child(odd){transform:rotate(-2.5deg)}.f .st li:nth-child(3n){transform:rotate(2deg)}
 .more{font-size:29px;margin:34px 0 6px;max-width:11em}
 </style>
-<section id="doors" aria-label="Film and engineering">
-  <a class="f" href="#film"><div class="slot" id="sl"></div><span class="go">Film</span></a>
-  <a class="e" href="#engineering"><div class="slot" id="sr"></div><span class="go">Engineering</span></a>
-</section>
+
 
 <style>
 #engineering{background:var(--cobalt);color:#fff;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:34px 34px}
@@ -150,7 +147,7 @@ summary::after{content:"+";font-size:27px;font-weight:600;color:var(--cobalt)}de
 @media(max-width:900px){.chip,.chip.t,.chip.wide{grid-column:span 6}.chip.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:1180px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="engineering"><div class="in">
-  <div class="top"><h2>Engineering</h2><div class="row"><a class="go" href="https://github.com/KaitlynOoi">GitHub</a><a class="go" href="https://www.linkedin.com/in/kaitlyn-ooi/">LinkedIn</a></div></div>
+  <div class="top"><div class="slot" id="sr"></div><h2>Engineering</h2><div class="row"><a class="go" href="https://github.com/KaitlynOoi">GitHub</a><a class="go" href="https://www.linkedin.com/in/kaitlyn-ooi/">LinkedIn</a></div></div>
   <h3 class="sub">Skills</h3><div class="card skl"><div class="row tabs" id="skTabs"></div><div id="sk"></div></div>
   <h3 class="sub">Circuit design</h3><div class="chips"><article class="card chip wide">
     <div><div class="view"><img id="otaImg" src="assets/home/ota-real.jpg" style="object-fit:cover" alt="The finished amplifier board with parts soldered on"></div>
@@ -189,7 +186,7 @@ summary::after{content:"+";font-size:27px;font-weight:600;color:var(--cobalt)}de
 @media(max-width:560px){.pages,.mk li{grid-template-columns:minmax(0,1fr)}.pol{gap:14px}.pol .go{padding:0 9px}}
 </style>
 <section class="band" id="film"><div class="in" style="max-width:none">
-  <div class="in"><h2>Film</h2><p class="lead">I'm a Malaysian writer, director, and producer based between Malaysia and Los Angeles. Writing and making films is a way of living and understanding myself. My work is a way for me to explore the people, moments, and ideas I care about and hopefully make someone else feel seen too. The films I love are on <a href="https://letterboxd.com/Kaitlyn14/">Letterboxd</a>.</p>
+  <div class="in"><div class="fhead"><div class="slot" id="sl"></div><h2>Film</h2></div><p class="lead">I'm a Malaysian writer, director, and producer based between Malaysia and Los Angeles. Writing and making films is a way of living and understanding myself. My work is a way for me to explore the people, moments, and ideas I care about and hopefully make someone else feel seen too. The films I love are on <a href="https://letterboxd.com/Kaitlyn14/">Letterboxd</a>.</p>
   <div class="sh"><h3 class="sub">Skills</h3></div><div class="card skl"><dl><dt>Writing and directing</dt><dd><ul class="st"><li>Screenwriting</li><li>Story structure</li><li>Dialogue</li><li>Directing</li></ul></dd><dt>Producing</dt><dd><ul class="st"><li>Budgeting</li><li>Scheduling</li><li>Sponsorship</li><li>Crew hiring</li><li>Casting</li><li>Location scouting</li><li>Permits</li><li>Call sheets</li><li>Team leadership</li><li>Post-production oversight</li></ul></dd><dt>Editing and sound</dt><dd><ul class="st"><li>Video editing</li><li>Sound design</li><li>Foley</li><li>Pro Tools</li></ul></dd><dt>Social media</dt><dd><ul class="st"><li>Instagram</li><li>LinkedIn</li><li>Xiaohongshu</li><li>Branding</li><li>Event promotion</li></ul></dd></dl></div>
   <div class="sh"><h3 class="sub">Short films</h3><div><button id="prev" aria-label="Previous film">&#8592;</button><button id="next" aria-label="Next film">&#8594;</button></div></div></div>
   <div class="strip" id="strip" tabindex="0" aria-label="Short films, scrolls sideways"><div class="reel" id="reel"></div></div>
@@ -269,8 +266,11 @@ h1{margin:0;color:var(--cobalt);transition:color .3s}
 .snd{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 34px;padding:26px;align-items:center}.snd .vid{aspect-ratio:16/9}.snd .wave{margin-top:20px}.snd .watch{margin-top:16px}.snd h4{margin:0 0 6px;font-size:21px}.snd .tg{font-weight:600;margin-bottom:8px}.snd p{font-size:15.5px}
 .wave{position:relative;height:110px;cursor:pointer}.wave svg{position:absolute;inset:0;width:100%;height:100%}.wave path{stroke:var(--pink);stroke-width:3.4;stroke-linecap:round;fill:none}#waveOn{clip-path:inset(0 100% 0 0)}#waveOn path{stroke:var(--cobalt)}
 @media(max-width:760px){.snd{grid-template-columns:minmax(0,1fr);padding:22px 18px}.wave{height:80px}}
-/* two equal halves under the first screen; the clapperboard and circuit board land here */
-#doors{display:grid;grid-template-columns:1fr 1fr;border-block:2px solid var(--ink)}#doors a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:clamp(28px,4vw,56px) 16px;text-decoration:none}#doors .f{background:var(--pink)}#doors .e{background:var(--cobalt);color:#fff}#doors .slot{width:150px;margin:0}#doors .go{align-self:center}#doors .e:hover .go{border-color:#fff}
+/* each symbol lands above its own section: circuit board right, clapperboard left */
+.slot{position:absolute;top:0;width:150px;height:130px;margin:0}#sr{right:0}#sl{left:0}
+#engineering .top,.fhead{position:relative;padding-top:142px}#engineering,#film{padding-top:clamp(36px,4vw,56px)}
+/* on its way to Film the clapperboard rides small in the page margin, with a white edge so it shows on green */
+#fFilm{transition:opacity .25s}#fFilm.ride svg{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)}#fFilm.gone{opacity:0;pointer-events:none}
 /* skills: the same card in Engineering and in Film. Tabs share one space, so the page never jumps */
 .skl{padding:26px}.skl dl{margin:0;display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:16px 20px;align-content:start}.skl dt{font-weight:700;padding-top:4px}.skl dd{margin:0}.skl .st li{background:var(--paper)}
 #skTabs{gap:9px;margin-bottom:26px}#sk{display:grid}#sk dl{grid-area:1/1;visibility:hidden}#sk dl.on{visibility:visible}
@@ -281,7 +281,7 @@ nav a:not(.me):hover,nav .n1:hover,nav .n2:hover{background:var(--ink);color:#ff
 .chip details summary{margin:0 -14px;padding:0 14px;border-radius:7px}.chip summary:hover{background:var(--ink);color:#fff}.chip summary:hover::after{color:#fff}.chip details[open] summary{margin-bottom:8px}
 .wide:has(.demo:hover,.cb:hover,.watch:hover) .watch,.snd:has(.cb:hover) .watch{background:var(--ink);color:#fff}
 /* on dark backgrounds the hovered button keeps a white edge */
-.fr:hover .go,footer .go:hover,#engineering .top .go:hover,#doors .e .go:hover{border-color:#fff}
+.fr:hover .go,footer .go:hover,#engineering .top .go:hover{border-color:#fff}
 /* ONE video cover: a picture with the same round play button in the corner */
 .demo,.cov{display:block;position:relative;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:#000}.demo{aspect-ratio:16/9}.demo img{width:100%;height:100%;object-fit:cover;display:block}.cov .vid{border:0;border-radius:0}
 .cb{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}.cov.on .cb,.cov.on~.row .watch,.snd:has(.cov.on) .watch{display:none}
@@ -300,9 +300,8 @@ const skills={
 'Hardware and circuits':{
 'Analog design':'Op-amps|5T OTA|Differential pairs|Current mirrors|MOSFET amplifiers|Active filters|Buck converters',
 'Simulation':'Cadence Virtuoso|LTspice|QSPICE|MATLAB',
-'PCB':'PCB design|KiCad|Schematic capture|Layout|BOMs|Soldering',
-'Digital design':'Verilog/SystemVerilog|FPGA|QuestaSim|DPI-C|Testbenches|Digital logic',
-'Lab and test':'Oscilloscopes|Power supplies|SCPI instrument control|Board bring-up|Noise and ripple measurement|Waveform analysis|Troubleshooting'},
+'PCB':'PCB design|KiCad|Layout|Soldering',
+'Lab and test':'Oscilloscopes|Power supplies|SCPI instrument control|Noise and ripple measurement|Troubleshooting'},
 'Embedded and IoT':{
 'Platforms':'FreeRTOS|ESP-IDF|ESP32-S3|ATmega328P|Arduino',
 'Firmware':'Embedded C|Interrupts|Timers|ADC|PWM|EEPROM|State machines',
@@ -310,8 +309,8 @@ const skills={
 'Networking':'MQTT|TCP/UDP|Socket programming|BLE|Wi-Fi|HTTP|WebSockets',
 'Concepts':'RISC architecture|PID control|Wireless digital modulation|Digital signatures'},
 'Machine learning':{
-'Frameworks':'TensorFlow/Keras|PyTorch|TensorFlow.js|scikit-learn|NumPy|SciPy|pandas|Jupyter',
-'ML methods':'Neural networks|CNNs|Random forests|k-NN|PCA|t-SNE|Out-of-distribution detection|Adversarial attacks|TinyML',
+'Frameworks':'TensorFlow/Keras|PyTorch|TensorFlow.js|scikit-learn|NumPy|SciPy|pandas',
+'ML methods':'Neural networks|CNNs|Random forests|k-NN|PCA|t-SNE|Out-of-distribution detection|Adversarial attacks',
 'Signal processing':'FFT|Digital filtering|Feature extraction|Image and video compression'},
 'Software and cloud':{
 'Languages':'Python|C|C++|Java|JavaScript/TypeScript|SQL|HTML/CSS',
@@ -390,11 +389,20 @@ strip.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault
 
 /* the two objects fall from her palms to the skills section as you scroll */
 const pair=[[$('fFilm'),$('pl'),$('sl'),-1],[$('fEng'),$('pr'),$('sr'),1]];let A=[];
+const mix=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t)),soft=t=>t*t*(3-2*t);let G=0;
 const measure=()=>{const y=scrollY,k=Math.min(1,Math.max(.52,$('girl').getBoundingClientRect().width/900));
+  G=document.querySelector('#engineering .in').getBoundingClientRect().left-15;
   A=pair.map(([b,p,s])=>{const a=p.getBoundingClientRect(),c=s.getBoundingClientRect();return{x0:Math.max(85*k+4,Math.min(document.documentElement.clientWidth-85*k-4,a.left)),y0:a.top+y,x1:c.left+75,y1:c.bottom+y,k}});place()};
-const place=()=>pair.forEach(([b,,,dir],i)=>{const m=A[i];let p=Math.max(0,Math.min(1,(scrollY-20)/(m.y1-innerHeight*.62)));
-  if(calm.matches)p=p<.5?0:1;const e=p*p*(3-2*p),s=m.k+(.88-m.k)*e,x=m.x0+(m.x1-m.x0)*e,y=m.y0+(m.y1-m.y0)*p;
-  b.style.transform=`translate(${x-85}px,${y-b.offsetHeight}px) rotate(${dir*Math.sin(p*Math.PI)*28+dir*(1-p)*4}deg) scale(${s})`;b.classList.toggle('down',p>.12)});
+const put=(b,x,y,rot,s)=>b.style.transform=`translate(${x-85}px,${y-b.offsetHeight}px) rotate(${rot}deg) scale(${s})`;
+const place=()=>{const H=innerHeight,y=scrollY;
+  /* circuit board: from her palm straight to the Engineering title */
+  {const [b]=pair[1],m=A[1];let p=cl((y-20)/(m.y1-H*.62));if(calm.matches)p=p<.5?0:1;const e=soft(p);put(b,mix(m.x0,m.x1,e),mix(m.y0,m.y1,p),Math.sin(p*Math.PI)*28+(1-p)*4,mix(m.k,.88,e));b.classList.toggle('down',p>.12)}
+  /* clapperboard: palm, then along the margin beside Engineering, then the Film title */
+  {const [b]=pair[0],m=A[0],end=m.y1-H*.62,room=G>44,rs=Math.min(.5,G/185),ry=H*.58;
+   const a=soft(cl((y-20)/(H*.75))),c=soft(cl((y-(end-H*.45))/(H*.45)));
+   if(calm.matches){const t=y>end-H*.3;put(b,t?m.x1:m.x0,t?m.y1:m.y0,t?0:-4,t?.88:m.k);b.classList.toggle('down',t)}
+   else{const x=mix(mix(m.x0,G/2,a),m.x1,c),yy=mix(mix(m.y0,y+ry,a),m.y1,c),sc=mix(mix(m.k,rs,a),.88,c);
+    put(b,x,yy,-4*(1-a)-Math.sin(a*Math.PI)*28-Math.sin(c*Math.PI)*14,sc);b.classList.toggle('down',a>.12);b.classList.toggle('ride',a>.6&&c<.8);b.classList.toggle('gone',!room&&a>.55&&c<.35)}}};
 addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});
 const ro=new ResizeObserver(measure);ro.observe(document.body);document.fonts?.ready.then(measure);measure();
 
