@@ -179,7 +179,7 @@ summary::after{content:"+";font-size:27px;font-weight:600;color:var(--cobalt)}de
 .pg::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:9px;background:radial-gradient(circle,var(--pink) 4px,transparent 4.6px) 0 0/9px calc(50% - 4px)}
 .pg p{font-size:15px}.pg h3{font:400 23px/1.15 Shrikhand,"Noto Sans SC","PingFang SC",sans-serif}.pg p{margin-bottom:8px}.pg .go{margin-top:auto}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 60px}
-.pol{display:flex;gap:20px}.pol a{flex:1;padding:12px 12px 16px;text-decoration:none;transform:rotate(-3deg);transition:transform .2s}.pol a+a{transform:rotate(2.5deg) translateY(12px)}
+.pol{display:flex;gap:20px}.pol a{flex:1;padding:12px 12px 16px;text-decoration:none;transform:rotate(-3deg);transition:transform .2s}.pol a+a{transform:rotate(2.5deg) translateY(12px)}.pol a:hover{transform:rotate(0)}
 .pol svg{width:100%;display:block}.pol span{display:block;font:22px/1.1 "Gochi Hand",cursive;margin-top:10px}.pol svg{border:2px solid var(--ink);border-radius:4px}.pol .go{display:inline-flex;font:600 15px "Instrument Sans",sans-serif}
 .mk{display:grid;gap:20px}.mk li{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center}.mk h4{margin:0 0 4px;font:400 22px/1.15 Shrikhand,serif}.mk p{font-size:15px}
 @media(max-width:900px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
@@ -275,7 +275,7 @@ h1{margin:0;color:var(--cobalt);transition:color .3s}
 .skl{padding:26px}.skl dl{margin:0;display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:16px 20px;align-content:start}.skl dt{font-weight:700;padding-top:4px}.skl dd{margin:0}.skl .st li{background:var(--paper)}
 #skTabs{gap:9px;margin-bottom:26px}#sk{display:grid}#sk dl{grid-area:1/1;visibility:hidden}#sk dl.on{visibility:visible}
 @media(max-width:820px){.skl{padding:20px 18px}.skl dl{grid-template-columns:minmax(0,1fr);gap:8px}.skl dd{margin-bottom:14px}#skTabs{display:grid;grid-template-columns:1fr 1fr}#skTabs button{padding:0 8px;font-size:14px}}
-/* ONE hover rule for the whole site: whatever you can click turns dark with white text. Nothing zooms, lifts or straightens. */
+/* ONE hover rule for the whole site: whatever you can click turns dark with white text. Nothing zooms or lifts; only the two photos straighten. */
 nav a:not(.me),summary,.cb{transition:background .12s,color .12s}
 nav a:not(.me):hover,nav .n1:hover,nav .n2:hover{background:var(--ink);color:#fff}
 .chip details summary{margin:0 -14px;padding:0 14px;border-radius:7px}.chip summary:hover{background:var(--ink);color:#fff}.chip summary:hover::after{color:#fff}.chip details[open] summary{margin-bottom:8px}
